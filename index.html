@@ -1,0 +1,201 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Osi ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffd6e8, #ffe6f2);
+        overflow-x: hidden;
+      }
+
+      h1 {
+        margin-top: 60px;
+        font-size: 30px;
+      }
+
+      .subtext {
+        font-size: 18px;
+        color: #444;
+        margin-bottom: 20px;
+      }
+
+      .gif {
+        width: 220px;
+        margin-top: 20px;
+      }
+
+      button {
+        padding: 12px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        position: absolute;
+        transition: 0.3s ease;
+      }
+
+      #yes {
+        background: hotpink;
+        color: white;
+        left: 40%;
+        top: 70%;
+      }
+
+      #no {
+        background: lightgray;
+        left: 55%;
+        top: 70%;
+      }
+
+      /* Floating hearts */
+      .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: float 4s linear infinite;
+        z-index: 1;
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-600px);
+          opacity: 0;
+        }
+      }
+
+      /* Sparkle effect */
+      .sparkle {
+        position: absolute;
+        font-size: 18px;
+        animation: sparkle 2s ease-out forwards;
+        z-index: 0;
+      }
+
+      @keyframes sparkle {
+        0% {
+          transform: scale(0);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.5);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+      }
+
+      /* Bounce animation */
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-20px);
+        }
+        60% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .bounce {
+        animation: bounce 1.5s infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Osi will you be my valentine? 💕</h1>
+    <div class="subtext">Try tapping no 😙</div>
+
+    <img src="./bear1.gif" class="gif" />
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <audio id="bgMusic" src="music.mp3" loop></audio>
+
+    <script>
+      const yesBtn = document.getElementById("yes");
+      const noBtn = document.getElementById("no");
+      const music = document.getElementById("bgMusic");
+
+      let yesSize = 20;
+
+      function growYes() {
+        yesSize += 5;
+        yesBtn.style.fontSize = yesSize + "px";
+      }
+
+      yesBtn.addEventListener("mouseover", growYes);
+      yesBtn.addEventListener("touchstart", growYes);
+
+      function moveNoButton() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+
+      noBtn.addEventListener("mouseover", moveNoButton);
+      noBtn.addEventListener("touchstart", moveNoButton);
+
+      yesBtn.addEventListener("click", () => {
+        music.play();
+
+        document.body.innerHTML = `
+      <h1 style="font-size:50px; margin-top:40px; position:relative; z-index:2;">
+        I LOVE YOU OSI 💖
+      </h1>
+
+      <h2 class="bounce" style="margin-top:10px; font-size:32px; position:relative; z-index:2;">
+        Yayyyy 💕
+      </h2>
+
+      <img src="./bear2.gif" 
+           style="width:300px; margin-top:20px; position:relative; z-index:2;">
+
+      <audio src="music.mp3" autoplay loop></audio>
+    `;
+
+        // Floating hearts
+        setInterval(() => {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.innerHTML = "💗";
+          heart.style.left = Math.random() * window.innerWidth + "px";
+          heart.style.bottom = "0px";
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 4000);
+        }, 200);
+
+        // Continuous sparkle rain
+        setInterval(() => {
+          const sparkle = document.createElement("div");
+          sparkle.classList.add("sparkle");
+          sparkle.innerHTML = "✨";
+          sparkle.style.left = Math.random() * window.innerWidth + "px";
+          sparkle.style.top = Math.random() * window.innerHeight + "px";
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => sparkle.remove(), 2000);
+        }, 150);
+      });
+    </script>
+  </body>
+</html>
